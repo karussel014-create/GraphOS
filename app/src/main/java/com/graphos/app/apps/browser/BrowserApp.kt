@@ -121,10 +121,10 @@ fun BrowserApp() {
             override fun onExternalResponse(session: GeckoSession, response: WebResponse) {
                 try {
                     val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-                    val req = DownloadManager.Request(Uri.parse(response.uri))
-                    val name = response.filename?.ifBlank { null } ?: Uri.parse(response.uri).lastPathSegment ?: "download"
+                    val downloadUri = Uri.parse(response.uri)
+                    val req = DownloadManager.Request(downloadUri)
+                    val name = downloadUri.lastPathSegment ?: "download"
                     req.setTitle(name); req.setDescription("GraphOS browser download")
-                    response.contentType?.let { req.setMimeType(it) }
                     req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                     req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
                     dm.enqueue(req); status = "Download started: $name"
