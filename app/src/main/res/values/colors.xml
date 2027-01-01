@@ -1,0 +1,6 @@
+<resources>
+    <color name="graph_seed">#2D7D6F</color>
+    <color name="graph_dark_bg">#121417</color>
+    <color name="graph_light_bg">#F6F8F7</color>
+    <color name="ic_launcher_background">#143B35</color>
+</resources>

@@ -1,0 +1,16 @@
+{
+  "name": "GraphOS Default",
+  "id": "graphos-default",
+  "version": "0.12.0",
+  "author": "GraphOS",
+  "mode": "dark",
+  "primary": "#2D7D6F",
+  "secondary": "#9CB7AF",
+  "accent": "#2D7D6F",
+  "background": "#111416",
+  "surface": "#181C1F",
+  "text": "#E7ECEA",
+  "window": "#181C1F",
+  "wallpaper": "graphite",
+  "iconTheme": "yaru"
+}

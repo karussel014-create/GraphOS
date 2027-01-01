@@ -1,0 +1,13 @@
+[package]
+name = "graphos_core"
+version = "0.12.0"
+edition = "2021"
+description = "GraphOS core logic: path safety, manifest parsing, and runtime helpers"
+license = "MIT"
+
+[lib]
+name = "graphos_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# No external dependencies: keeps builds reproducible and easy to cross-compile for Android.

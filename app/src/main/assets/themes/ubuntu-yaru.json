@@ -1,0 +1,16 @@
+{
+  "name": "Ubuntu Yaru",
+  "id": "ubuntu-yaru",
+  "version": "0.12.0",
+  "author": "GraphOS (Yaru-inspired)",
+  "mode": "dark",
+  "primary": "#E95420",
+  "secondary": "#AEA79F",
+  "accent": "#E95420",
+  "background": "#2C2C2C",
+  "surface": "#3D3D3D",
+  "text": "#F7F7F7",
+  "window": "#3D3D3D",
+  "wallpaper": "aubergine",
+  "iconTheme": "yaru"
+}

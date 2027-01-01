@@ -1,0 +1,102 @@
+{
+  "ABOUT": {
+    "alias": null,
+    "bytes": 3350,
+    "file": "help-app.png"
+  },
+  "ARCHIVES": {
+    "alias": null,
+    "bytes": 1751,
+    "file": "package-x-generic.png"
+  },
+  "BROWSER": {
+    "alias": "web-browser.png",
+    "bytes": 4197,
+    "file": "webbrowser-app.png"
+  },
+  "CALCULATOR": {
+    "alias": "accessories-calculator.png",
+    "bytes": 1487,
+    "file": "calculator-app.png"
+  },
+  "CLOCK": {
+    "alias": null,
+    "bytes": 2741,
+    "file": "clock-app.png"
+  },
+  "DISKS": {
+    "alias": null,
+    "bytes": 2333,
+    "file": "drive-harddisk.png"
+  },
+  "EDITOR": {
+    "alias": null,
+    "bytes": 1907,
+    "file": "accessories-text-editor.png"
+  },
+  "FILES": {
+    "alias": "system-file-manager.png",
+    "bytes": 1753,
+    "file": "filemanager-app.png"
+  },
+  "IMAGES": {
+    "alias": null,
+    "bytes": 2118,
+    "file": "image-x-generic.png"
+  },
+  "LAUNCHER": {
+    "alias": null,
+    "bytes": 3385,
+    "file": "app-center.png"
+  },
+  "MEDIA": {
+    "alias": "multimedia-video-player.png",
+    "bytes": 2287,
+    "file": "mediaplayer-app.png"
+  },
+  "MONITOR": {
+    "alias": "utilities-system-monitor.png",
+    "bytes": 2276,
+    "file": "system-monitor-app.png"
+  },
+  "NOTES": {
+    "alias": null,
+    "bytes": 1846,
+    "file": "notes-app.png"
+  },
+  "RUNTIME": {
+    "alias": "system-software-install.png",
+    "bytes": 1958,
+    "file": "packages-app.png"
+  },
+  "SETTINGS": {
+    "alias": "preferences-system.png",
+    "bytes": 4474,
+    "file": "system-settings.png"
+  },
+  "SOFTWARE": {
+    "alias": null,
+    "bytes": 2621,
+    "file": "software-store.png"
+  },
+  "TERMINAL": {
+    "alias": "utilities-terminal.png",
+    "bytes": 1336,
+    "file": "terminal-app.png"
+  },
+  "TEXTTOOLS": {
+    "alias": null,
+    "bytes": 1907,
+    "file": "accessories-text-editor.png"
+  },
+  "TEXTVIEWER": {
+    "alias": null,
+    "bytes": 1338,
+    "file": "text-x-generic.png"
+  },
+  "UNITS": {
+    "alias": "accessories-calculator.png",
+    "bytes": 1487,
+    "file": "calculator-app.png"
+  }
+}

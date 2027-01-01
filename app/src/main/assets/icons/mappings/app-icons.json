@@ -1,0 +1,22 @@
+{
+  "launcher": {"yaru":"app-center.png","material":"Apps"},
+  "terminal": {"yaru":"terminal-app.png","material":"Terminal"},
+  "files": {"yaru":"filemanager-app.png","material":"Folder"},
+  "browser": {"yaru":"webbrowser-app.png","material":"Public"},
+  "settings": {"yaru":"system-settings.png","material":"Settings"},
+  "software": {"yaru":"software-store.png","material":"Apps"},
+  "runtime": {"yaru":"packages-app.png","material":"Build"},
+  "monitor": {"yaru":"system-monitor-app.png","material":"Info"},
+  "disks": {"yaru":"drive-harddisk.png","material":"Storage"},
+  "calculator": {"yaru":"calculator-app.png","material":"Calculate"},
+  "editor": {"yaru":"accessories-text-editor.png","material":"Edit"},
+  "images": {"yaru":"image-x-generic.png","material":"Image"},
+  "media": {"yaru":"mediaplayer-app.png","material":"PlayArrow"},
+  "archives": {"yaru":"package-x-generic.png","material":"Archive"},
+  "notes": {"yaru":"notes-app.png","material":"Notes"},
+  "clock": {"yaru":"clock-app.png","material":"LockClock"},
+  "textviewer": {"yaru":"text-x-generic.png","material":"Description"},
+  "about": {"yaru":"help-app.png","material":"Help"},
+  "units": {"yaru":"calculator-app.png","material":"SwapHoriz"},
+  "texttools": {"yaru":"accessories-text-editor.png","material":"TextFields"}
+}

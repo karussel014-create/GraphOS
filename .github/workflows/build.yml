@@ -1,0 +1,134 @@
+name: GraphOS CI Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build GraphOS Android
+    runs-on: ubuntu-latest
+
+    env:
+      ANDROID_NDK_VERSION: 27.2.12479018
+      ANDROID_PLATFORM: android-34
+
+    steps:
+      # 1. Source
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Java
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # 3. Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android components
+        run: |
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "ndk;${ANDROID_NDK_VERSION}"
+
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> $GITHUB_ENV
+
+      # 4. Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+
+      - name: Configure Android SDK path
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      # 5. Rust
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core-rust -> target
+
+      # 6. Configure NDK linker
+      - name: Configure Rust Android linker
+        run: |
+          NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "$NDK_BIN" >> $GITHUB_PATH
+          echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$NDK_BIN/aarch64-linux-android34-clang" >> $GITHUB_ENV
+
+      # 7. Test Rust
+      - name: Test Rust core
+        run: cargo test --manifest-path core-rust/Cargo.toml
+
+      # 8. Compile Rust
+      - name: Build Rust core
+        run: |
+          cargo build \
+            --manifest-path core-rust/Cargo.toml \
+            --release \
+            --target aarch64-linux-android
+
+      # 9. Generate native library
+      - name: Install GraphOS Rust library
+        run: |
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+
+          cp core-rust/target/aarch64-linux-android/release/libgraphos_core.so \
+            app/src/main/jniLibs/arm64-v8a/libgraphos_core.so
+
+      # 10. Verify native libraries
+      - name: Verify native libraries
+        run: |
+          echo "Checking GraphOS native libraries..."
+
+          for lib in \
+            libgraphos_core.so \
+            libproot.so \
+            libproot-loader.so \
+            libtalloc.so
+          do
+            test -s "app/src/main/jniLibs/arm64-v8a/$lib" || {
+              echo "Missing native library: $lib"
+              exit 1
+            }
+            echo "Found: $lib"
+          done
+
+      # 11. Build Android
+      - name: Compile GraphOS APK
+        run: |
+          gradle assembleDebug --no-daemon
+
+      # 12. Verify APK
+      - name: Verify APK
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+
+      # 13. Upload
+      - name: Upload GraphOS APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GraphOS-0.12.0-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
