@@ -41,6 +41,7 @@ import org.mozilla.geckoview.GeckoResult
 import org.mozilla.geckoview.GeckoRuntime
 import org.mozilla.geckoview.GeckoRuntimeSettings
 import org.mozilla.geckoview.GeckoSession
+import org.mozilla.geckoview.WebResponse
 import org.mozilla.geckoview.WebRequestError
 
 private data class BrowserTabState(
@@ -117,7 +118,7 @@ fun BrowserApp() {
         }
         tab.session.contentDelegate = object : GeckoSession.ContentDelegate {
             override fun onTitleChange(session: GeckoSession, title: String?) { updateTab(id) { it.copy(title = title?.takeIf { it.isNotBlank() } ?: it.title) } }
-            override fun onExternalResponse(session: GeckoSession, response: GeckoSession.WebResponseInfo) {
+            override fun onExternalResponse(session: GeckoSession, response: WebResponse) {
                 try {
                     val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
                     val req = DownloadManager.Request(Uri.parse(response.uri))
